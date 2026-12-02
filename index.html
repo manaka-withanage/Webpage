@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manaka Withanage</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins','Noto Sans Sinhala',sans-serif;scroll-behavior:smooth}
+body{background:#050508;color:#fff;transition:.3s}
+a{color:#fff;text-decoration:none}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);z-index:100}
+.logo{font-size:24px;font-weight:800}.logo span{color:#ff2e88}.logo b{color:#2e86ff}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul li a{font-weight:600;font-size:14px} nav ul li a:hover{color:#ff2e88}
+.btn{background:linear-gradient(45deg,#2e86ff,#ff2e88);padding:11px 26px;border-radius:50px;font-weight:700;border:none;color:#fff;cursor:pointer;box-shadow:0 10px 25px rgba(255,46,136,.35)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;padding:120px 6% 60px;gap:30px;background:radial-gradient(circle at 85% 15%,#2e86ff33,transparent 40%),radial-gradient(circle at 5% 90%,#ff2e8833,transparent 40%)}
+.hero small{background:#1a1a22;border:1px solid #ff2e88;padding:7px 16px;border-radius:50px;color:#ff9ec6;font-size:13px}
+.hero h1{font-size:54px;line-height:1.05;margin:18px 0}.hero h1 span{background:linear-gradient(45deg,#2e86ff,#ff2e88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#bbb;line-height:1.7;max-width:520px;margin-bottom:25px}
+.social{display:flex;gap:12px;margin-top:22px}.social a{width:42px;height:42px;background:#14141c;border:1px solid #2a2a35;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}.social a:hover{background:#ff2e88}
+.profile{position:relative;width:380px;height:380px;flex-shrink:0}
+.profile img{width:100%;height:100%;object-fit:cover;border-radius:30px;border:3px solid #ff2e88}
+.badge{position:absolute;bottom:20px;left:-20px;background:#fff;color:#000;padding:12px 18px;border-radius:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.badge small{display:block;color:#ff2e88}
+.section{padding:80px 6%}.section h2{font-size:34px;text-align:center}.section h2 span{color:#ff2e88}.section>p{text-align:center;color:#aaa;margin-top:8px}
+.about{display:flex;gap:40px;align-items:center;margin-top:45px;background:#0f0f16;border-radius:25px;padding:35px}
+.about img{width:220px;height:260px;object-fit:cover;border-radius:20px}
+.about h3{font-size:24px;margin-bottom:12px}.about p{color:#bbb;line-height:1.8;font-size:15px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.info b{color:#2e86ff}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.skill{background:#111118;padding:25px;border-radius:20px;border:1px solid #222}.skill h3{margin-bottom:10px}
+.bar{height:10px;background:#222;border-radius:10px;overflow:hidden;margin-top:8px}.bar div{height:100%;background:linear-gradient(90deg,#2e86ff,#ff2e88)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.project{background:#111118;border-radius:20px;overflow:hidden;border:1px solid #222}.project img{width:100%;height:180px;object-fit:cover}.project div{padding:20px}.project p{color:#aaa;font-size:14px;margin:8px 0}
+.project span{font-size:12px;background:#ff2e8822;color:#ff9ec6;padding:5px 10px;border-radius:20px}
+.contact{background:linear-gradient(135deg,#0a1a3a,#2a0a1a);border-radius:30px;padding:50px;text-align:center;margin:20px 6%}
+.contact input,.contact textarea{width:100%;max-width:450px;padding:14px;border-radius:12px;border:none;outline:none;margin:8px 0}
+footer{text-align:center;padding:30px;color:#777;font-size:14px}
+.hamburger{display:none;font-size:28px;background:none;border:none;color:#fff;cursor:pointer}
+.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid #333;background:#14141c;font-size:20px;cursor:pointer;color:#fff}
+.float-wrap{position:fixed;right:16px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:999}
+.float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.4);overflow:hidden;transition:.2s;background:#fff}
+.float-btn:hover{transform:scale(1.1)}
+.float-btn img{width:30px;height:30px;object-fit:contain}
+.float-btn.wa{background:#25D366}.float-btn.fb{background:#1877F2}.float-btn.tt{background:#000}.float-btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.visitor{display:inline-flex;align-items:center;gap:8px;background:#14141c;border:1px solid #2a2a35;padding:8px 16px;border-radius:50px;font-size:13px;margin-top:12px}
+.visitor b{color:#ff2e88;font-size:15px}
+.popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px}
+.popup-box{background:#14141c;border:2px solid #ff2e88;border-radius:25px;padding:35px 28px;text-align:center;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(255,46,136,.4);animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-box img{width:95px;height:95px;object-fit:cover;border-radius:50%;border:3px solid #ff2e88;margin-bottom:12px}
+.popup-box h2{font-size:24px;line-height:1.2}.popup-box h2 span{color:#ff2e88}
+.popup-box p{color:#bbb;font-size:14px;margin:10px 0 20px;line-height:1.6}
+/* LIGHT MODE */
+body.light{background:#f5f5f7;color:#111}
+body.light nav{background:rgba(255,255,255,.85)}
+body.light nav ul li a,body.light .logo{color:#111}
+body.light .hero p,body.light .about p,body.light .project p,body.light .section>p{color:#555}
+body.light .about,body.light .skill,body.light .project{background:#fff;border-color:#e5e5e5}
+body.light .hero small,body.light .social a,body.light .theme-btn,body.light .visitor{background:#fff;border-color:#ddd;color:#111}
+body.light .contact p{color:#eee}
+body.light footer{color:#666}
+@media(max-width:850px){.hero{flex-direction:column-reverse;text-align:center}.hero h1{font-size:38px}.profile{width:300px;height:300px}.about{flex-direction:column;text-align:center}.skills,.projects{grid-template-columns:1fr}nav ul{display:none}.hamburger{display:block}nav ul.show{display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:rgba(0,0,0,.95);padding:20px 0;text-align:center;gap:20px}nav ul.show li a{font-size:16px}.float-btn{width:46px;height:46px}.float-btn img{width:26px;height:26px}}
+</style>
+</head>
+<body>
+
+<div class="popup-overlay" id="welcomePopup">
+  <div class="popup-box">
+    <img src="https://i.ibb.co/DDjpyCrr/IMG-20261109-WA0005-1-1.jpg" alt="Manaka">
+    <h2>Welcome to<br><span style="color:#2e86ff">Manaka Withanage's World ❤️</span></h2>
+  <br><button class="btn" onclick="closeWelcome()">Let's Go 🚀</button></br>
+  </div>
+</div>
+
+<nav>
+  <br><div class="logo"><b>MANAKA</b><span> WITHANAGE</span></div></br>
+  <ul id="menu"><li><a href="#home" onclick="closeMenu()">Home</a></li><li><a href="#about" onclick="closeMenu()">About</a></li><li><a href="#skills" onclick="closeMenu()">Skills</a></li><li><a href="#accounts" onclick="closeMenu()">Accounts</a></li><li><a href="#contact" onclick="closeMenu()">Contact</a></li></ul>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <small>👋 Hello, I'm</small>
+    <h1>Manaka<br><span>Withanage</span></h1>
+    <p>The Best Photo Editor,Video Editor And Web Designer.</p>
+  </div>
+  <div class="profile">
+    <img src="https://i.ibb.co/DDjpyCrr/IMG-20261109-WA0005-1-1.jpg" alt="Manaka Withanage">
+    <div class="badge">Manaka Withanage<small>Creator ✨</small></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About <span>Me</span></h2>
+  <div class="about">
+    <img src="https://plain-apac-prod-public.komododecks.com/202612/02/VW5J2WFq9LThWAQKgIyX/image.jpg">
+    <div style="text-align:left">
+      <h3>Hi, I'm Manaka Withanage ❤️</h3>
+      <div class="info"><p><b>Name:</b> Manaka Withanage</p><p><b>From:</b> Sri Lanka</p><p><b>Job:</b> Editor  /  Designer</p><p><b>Email:</b> manakawithanage
+        4828@gmail.com</p></div>
+      <br><button class="btn"><a href="#accounts">Accounts</a></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <h2>My <span>Skills</span></h2>
+  <div class="skills">
+    <div class="skill"><h3>📱 Photo Editing</h3><p>Photoshop & Lightroom Editing</p><div class="bar"><div style="width:99.9%"></div></div><p style="text-align:right;margin-top:5px">99.9%</p></div>
+    <div class="skill"><h3>📸 Video editing</h3><p>Portrait & Travel</p><div class="bar"><div style="width:99.9%"></div></div><p style="text-align:right;margin-top:5px">99.9%</p></div>
+  </div>
+</section>
+
+<section class="section" id="accounts">
+  <h2>My <span>Accounts</span></h2><p>visit now</p>
+  <div class="projects">
+    <div class="project"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80"><div><span>FACEBOOK</span><h3 style="margin-top:10px">FACEBOOK ACCOUNT</h3><p>නිල් රෝස කළු පාටින් හදපු Manakaගේ website එක.</p><a href="https://www.facebook.com/share/1CNLbvB9dm/">View →</a></div></div>
+    <div class="project"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80"><div><span>TIKTOK</span><h3 style="margin-top:10px">TIKTOK ACCOUNT</h3><p>Instagram එකට හදපු ලස්සන poster එකක්.</p><a href="https://www.tiktok.com/@manaka4828?_r=1&_d=f47kahge8337h3&sec_uid=MS4wLjABAAAA1JAN2_LS5liniXTWHwJwviikpn5PA06d4TS-HFEfEcE1uZ8L78pVXzIH90TfWOfT&share_author_id=7655723179519902738&sharer_language=en&source=h5_m&u_code=f47kbfjegdmmb7&timestamp=1796206419&user_id=7655723179519902738&sec_user_id=MS4wLjABAAAA1JAN2_LS5liniXTWHwJwviikpn5PA06d4TS-HFEfEcE1uZ8L78pVXzIH90TfWOfT&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7710986064781199125&share_link_id=c0b69f5f-d112-4148-bec8-c877b924fc59&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb4907&social_share_type=5&share_enter_from=settings_page&item_author_type=1&enable_checksum=1">View →</a></div></div>
+    <div class="project"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80"><div><span>INSTAGRAM</span><h3 style="margin-top:10px">INSTAGRAM ACCOUNT</h3><p>ලංකාවේ ලස්සන තැන් වල video එකක්.</p><a href="https://www.instagram.com/withanagemanaka?fqnt=MXI1NzI4ZTNtanU0NQ==">View →</a></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 style="font-size:32px">Let's Talk! 💬</h2>
+  <p style="color:#ccc;margin:10px 0">Message එක කෙලින්ම මගේ WhatsApp එකට එනවා</p><br>
+  <input id="cName" type="text" placeholder="ඔයාගේ නම"><br>
+  <input id="cPhone" type="text" placeholder="ඔයාගේ Phone Number"><br>
+  <textarea id="cMsg" rows="4" placeholder="Message එක ලියන්න..."></textarea><br>
+  <button class="btn" onclick="sendToWhatsApp()">📱 Send to WhatsApp 🚀</button>
+</section>
+
+<div class="float-wrap">
+  <a class="float-btn wa" href="https://wa.me/94771904828" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+  <a class="float-btn fb" href="https://www.facebook.com/share/1CNLbvB9dm/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook"></a>
+  <a class="float-btn tt" href="https://www.tiktok.com/@manaka4828" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Tiktok_icon.svg" alt="TikTok"></a>
+  <a class="float-btn ig" href="https://www.instagram.com/withanagemanaka" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram"></a>
+</div>
+
+<footer>© 2026 Manaka Withanage | Made with ❤️ in Sri Lanka | Blue 💙 Pink 🩷 Black 🖤<br><span class="visitor">👁️ Total Visitors: <b id="visitorCount">0</b></span></footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('show');
+}
+function closeMenu(){
+  document.getElementById('menu').classList.remove('show');
+}
+function closeWelcome(){
+  document.getElementById('welcomePopup').style.display='none';
+  confetti({particleCount:150,spread:80,origin:{y:0.6},colors:['#2e86ff','#ff2e88','#ffffff','#ffcc00']});
+  setTimeout(function(){ confetti({particleCount:80,angle:60,spread:60,origin:{x:0}}); confetti({particleCount:80,angle:120,spread:60,origin:{x:1}}); },300);
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  var btn = document.getElementById('themeBtn');
+  if(document.body.classList.contains('light')){ btn.innerHTML='☀️'; localStorage.setItem('manaka_theme','light'); } else { btn.innerHTML='🌙'; localStorage.setItem('manaka_theme','dark'); }
+}
+if(localStorage.getItem('manaka_theme')=='light'){ document.body.classList.add('light'); document.getElementById('themeBtn').innerHTML='☀️'; }
+var v = localStorage.getItem('manaka_visits');
+v = v ? parseInt(v)+1 : 1;
+localStorage.setItem('manaka_visits', v);
+document.getElementById('visitorCount').innerText = v;
+function sendToWhatsApp(){
+  var name = document.getElementById('cName').value;
+  var phone = document.getElementById('cPhone').value;
+  var msg = document.getElementById('cMsg').value;
+  if(name == "" || msg == ""){
+    alert("Please නමයි Message එකයි දාන්න 🙏");
+    return;
+  }
+  var text = "Hi Manaka! 👋\n\n        Name: " + name + "\n        Phone: " + phone + "\n        Message: " + msg;
+  var url = "https://wa.me/94771904828?text=" + encodeURIComponent(text);
+  window.location.href = url;
+}
+</script>
+
+  
+<div style="text-align:center; padding:10px 6% 40px;">
+  <button type="button" onclick="startFakeHack()" style="background:#000;border:2px solid #00ff00;color:#00ff00;padding:14px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-size:16px;box-shadow:0 0 20px rgba(0,255,0,.4)">👨‍💻 Click Now😈</button>
+</div>
+
+<div id="hackScreen" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:99999;padding:20px;color:#00ff00;font-family:monospace;overflow:hidden;text-align:left">
+  <p id="hackText" style="font-size:15px;line-height:1.8;white-space:pre-line"></p>
+  <div id="hackReveal" style="display:none;text-align:center;margin-top:30px">
+    <h2 style="color:#fff;font-size:26px;line-height:1.4">😂 අයියෝ බය වුනාද?<br><span style="color:#ff2e88">මේක PRANK එකක්!</span></h2>
+    <button type="button" onclick="closeFakeHack()" style="background:linear-gradient(45deg,#2e86ff,#ff2e88);border:none;color:#fff;padding:12px 30px;border-radius:50px;font-weight:700;cursor:pointer;margin-top:10px">හරි හරි Close කරන්න 😅</button>
+  </div>
+  <button type="button" onclick="closeFakeHack()" style="position:absolute;top:15px;right:15px;background:#ff2e88;color:#fff;border:none;padding:8px 14px;border-radius:50%;cursor:pointer;font-weight:800">X</button>
+</div>
+
+<script>
+function speakHack(){
+  try{
+    window.speechSynthesis.cancel();
+    var msg = new SpeechSynthesisUtterance("Your device is hacking by Manaka Withanage");
+    msg.lang = 'en-US';
+    msg.rate = 0.9;
+    msg.pitch = 0.6;
+    msg.volume = 1;
+    window.speechSynthesis.speak(msg);
+  }catch(e){}
+}
+function startFakeHack(){
+  var screen = document.getElementById('hackScreen');
+  var textEl = document.getElementById('hackText');
+  var reveal = document.getElementById('hackReveal');
+  screen.style.display = 'block';
+  reveal.style.display = 'none';
+  textEl.innerHTML = '';
+  speakHack();
+
+  var lines = [
+    "> Connecting to your device...",
+    "> IP Address found...",
+    "> Accessing photos...",
+    "> Accessing WhatsApp...",
+    "> Hacking in progress... 2%",
+    "> Hacking in progress... 8%",
+    "> Hacking in progress... 12%",
+    "> Hacking in progress... 20%",
+    "> Hacking in progress... 28%",
+    "> Hacking in progress... 48%",
+    "> Hacking in progress... 80%",
+    "> Hacking in progress... 99%",
+    "> HACK SUCCESSFUL ✅"
+  ];
+  var i = 0;
+  var timer = setInterval(function(){
+    if(i < lines.length){
+      textEl.innerHTML += lines[i] + "\n";
+      i++;
+    } else {
+      clearInterval(timer);
+      setTimeout(function(){
+        textEl.innerHTML = '';
+        reveal.style.display = 'block';
+        speakHack();
+        if(typeof confetti !== 'undefined'){
+          confetti({particleCount:150, spread:80, origin:{y:0.6}, colors:['#00ff00','#ff2e88','#2e86ff']});
+        }
+      }, 800);
+    }
+  }, 500);
+}
+function closeFakeHack(){
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  document.getElementById('hackScreen').style.display = 'none';
+}
+</script>
+<!-- ===== 1. MENU - Webpage එකේ පේන්නේ මේක විතරයි ===== -->
+<div style="text-align:center;padding:20px;max-width:400px;margin:auto;font-family:sans-serif">
+  <button type="button" onclick="openFNName()" style="background:linear-gradient(45deg,#ff2e88,#ff9900);border:none;color:#fff;padding:14px 30px;border-radius:50px;font-weight:800;font-size:16px;cursor:pointer">🍉 Play Fruit Ninja</button>
+  <p style="font-size:10px;letter-spacing:1px;color:#999;margin-top:12px">CREATED BY MANAKA WITHANAGE</p>
+</div>
+
+<!-- ===== 2. නම අහන BOX ===== -->
+<div id="fnNameBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:10000;align-items:center;justify-content:center;font-family:sans-serif">
+  <div style="background:#fff;border-radius:20px;padding:24px;width:90%;max-width:320px;text-align:center;border:3px solid #222">
+    <div style="font-size:40px">🍎🔪</div>
+    <h3 style="margin:8px 0">ඔයාගේ නම මොකක්ද?</h3>
+    <input id="fnPlayerName" type="text" placeholder="Your name" maxlength="15" style="width:100%;padding:12px;border-radius:12px;border:2px solid #222;font-size:16px;outline:none;text-align:center">
+    <button type="button" onclick="confirmFNName()" style="background:#ff2e88;border:none;color:#fff;padding:12px;width:100%;border-radius:50px;font-weight:800;margin-top:12px;cursor:pointer">Next ➡️</button>
+    <button type="button" onclick="document.getElementById('fnNameBox').style.display='none'" style="background:none;border:none;color:#888;margin-top:8px;cursor:pointer">Cancel</button>
+    <p style="font-size:9px;letter-spacing:1px;color:#bbb;margin-top:14px">CREATED BY MANAKA WITHANAGE</p>
+  </div>
+</div>
+
+<!-- ===== 3. GAME ===== -->
+<div id="fnGame" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 50% 20%, #2b1055, #000000 70%);z-index:9999;overflow:hidden;user-select:none;touch-action:none;font-family:sans-serif">
+
+  <!-- ❌ CLOSE - දකුණු උඩ කෙලවරේ -->
+  <button type="button" onclick="closeFN()" style="position:absolute;top:10px;right:10px;z-index:999;background:#fff;color:#000;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 0 15px #ff2e88">✕</button>
+
+  <!-- Top Bar -->
+  <div style="display:flex;justify-content:space-between;padding:14px 50px 10px 16px;font-weight:900;color:#fff">
+    <span>🥷 <span id="fnName">Player</span></span>
+    <span>⭐ <span id="fnScore">0</span></span>
+    <span>🍎 Missed <span id="fnMissed">0</span>/12</span>
+  </div>
+  <div style="text-align:center;font-size:12px;color:#ffcc00;font-weight:700">👆 ඇඟිල්ලෙන් අදින්න! 12ක් Miss වුනොත් Out!</div>
+  <!-- Miss Bar -->
+  <div style="margin:8px 16px;height:8px;background:#333;border-radius:20px;overflow:hidden"><div id="fnMissBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00ff88,#ffcc00,#ff0000);transition:width .3s"></div></div>
+
+  <!-- Game Area + Slash Canvas -->
+  <div id="fnArea" style="position:relative;width:100%;height:calc(100% - 150px);overflow:hidden">
+    <canvas id="fnCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:50;pointer-events:none"></canvas>
+    <!-- Neon Board -->
+    <div style="position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ff2e88,#ffcc00,#00ff88);box-shadow:0 0 20px #ff2e88"></div>
+  </div>
+
+  <div style="text-align:center;padding:6px">
+    <p style="font-size:10px;letter-spacing:1px;color:#aaa;margin:0">CREATED BY MANAKA WITHANAGE</p>
+  </div>
+
+  <!-- MENU ඇතුලේ -->
+  <div id="fnMenu" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:100">
+    <div style="font-size:50px">🥷🍎</div>
+    <h2 style="color:#fff;margin:5px 0">Hi <span id="fnMenuName" style="color:#ffcc00"></span>! 👋</h2>
+    <p style="color:#ddd;font-size:13px;margin:0 0 16px">🍎 ඇපල් 🍇 මිදි 🥭 අඹ 🍍 අන්නාසි<br>👆 ඇඟිල්ලෙන් අදලා කපන්න<br>❌ 12ක් Miss වුනොත් Out | 💣ට කැපුවොත් Out</p>
+    <button type="button" onclick="startFN()" style="background:linear-gradient(45deg,#ff2e88,#ff9900);border:none;color:#fff;padding:14px 40px;border-radius:50px;font-weight:900;font-size:17px;cursor:pointer;width:100%;max-width:280px">▶️ GAME START</button>
+    <button type="button" onclick="showFNTop8()" style="background:#fff;border:none;color:#222;padding:14px 40px;border-radius:50px;font-weight:900;font-size:17px;cursor:pointer;width:100%;max-width:280px;margin-top:12px">🏆 TOP 8 බලන්න</button>
+    <p style="font-size:10px;letter-spacing:1px;color:#888;margin-top:14px">CREATED BY MANAKA WITHANAGE</p>
+  </div>
+
+  <!-- TOP 8 -->
+  <div id="fnTop8" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:110">
+    <h2 style="color:#fff;margin:0">🏆 TOP 8 NINJAS 🏆</h2>
+    <div style="background:#fff;border-radius:16px;padding:16px;width:100%;max-width:320px;margin-top:14px;text-align:left">
+      <div id="fnTop8List" style="font-size:14px"></div>
+    </div>
+    <button type="button" id="fnTop8Back" onclick="backFromTop8()" style="background:#ff2e88;border:none;color:#fff;padding:12px 30px;border-radius:50px;font-weight:800;cursor:pointer;margin-top:14px">⬅️ ආපහු</button>
+    <p style="font-size:10px;letter-spacing:1px;color:#666;margin-top:10px">CREATED BY MANAKA WITHANAGE</p>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="fnOver" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:100">
+    <div style="font-size:50px">💥</div>
+    <h2 id="fnOverTitle" style="color:#fff;font-size:24px;margin:5px 0">GAME OVER!</h2>
+    <p style="color:#fff">🥷 <b id="fnFinalName"></b><br>⭐ Score: <b id="fnFinalScore" style="color:#ffcc00;font-size:24px">0</b><br>🍎 කපපු ගණන: <b id="fnFinalCut">0</b> | Miss: <b id="fnFinalMiss">0</b><br><span id="fnNewRecord" style="display:none;color:#00ff88;font-weight:700">🎉 TOP 8ට ආවා!</span></p>
+    <button type="button" onclick="startFN()" style="background:#ff2e88;border:none;color:#fff;padding:12px 30px;border-radius:50px;font-weight:800;cursor:pointer;margin-top:10px">🔄 ආයේ කපන්න</button>
+    <button type="button" onclick="showFNTop8FromOver()" style="background:#fff;border:none;color:#222;padding:12px 30px;border-radius:50px;font-weight:800;cursor:pointer;margin-top:10px">🏆 TOP 8 බලන්න</button>
+    <p style="font-size:10px;letter-spacing:1px;color:#666;margin-top:12px">CREATED BY MANAKA WITHANAGE</p>
+  </div>
+</div>
+
+<script>
+let fnScore=0, fnMissed=0, fnCut=0, fnPlaying=false, fnSpawn, fnTime=0;
+let fnName = localStorage.getItem('fn_last_name') || '';
+let fnBoard = JSON.parse(localStorage.getItem('fn_leaderboard') || '[]');
+let fnTrail = []; let fnFromOver = false;
+
+function renderFNTop8(){
+  let sorted = [...fnBoard].sort((a,b)=> b.score - a.score).slice(0,8);
+  let medals = ['🥇','🥈','🥉','4.','5.','6.','7.','8.'];
+  let html = '';
+  if(sorted.length===0) html = '<div style="text-align:center;color:#888">තව කවුරුවත් කපලා නෑ 🥺<br>පලවෙනියා වෙන්න!</div>';
+  else sorted.forEach((p,i)=>{
+    html += `<div style="display:flex;justify-content:space-between;padding:8px;border-radius:10px;margin:3px 0;background:${i===0?'linear-gradient(45deg,#ffcc00,#ff9900);color:#000;font-weight:900': i===1?'linear-gradient(45deg,#e0e0e0,#b0b0b0);color:#000;font-weight:700': i===2?'linear-gradient(45deg,#cd7f32,#a65a1a);color:#fff;font-weight:700':'#f0f0f0;color:#222'};border:1px solid #ddd"><span>${medals[i]} 🥷 ${p.name}</span><b>${p.score}</b></div>`;
+  });
+  document.getElementById('fnTop8List').innerHTML = html;
+}
+function showFNTop8(){ fnFromOver=false; renderFNTop8(); document.getElementById('fnMenu').style.display='none'; document.getElementById('fnTop8').style.display='flex'; }
+function showFNTop8FromOver(){ fnFromOver=true; renderFNTop8(); document.getElementById('fnOver').style.display='none'; document.getElementById('fnTop8').style.display='flex'; }
+function backFromTop8(){ document.getElementById('fnTop8').style.display='none'; if(fnFromOver){ document.getElementById('fnOver').style.display='flex'; } else { document.getElementById('fnMenu').style.display='flex'; } }
+
+function openFNName(){
+  document.getElementById('fnNameBox').style.display='flex';
+  document.getElementById('fnPlayerName').value = fnName;
+  setTimeout(()=>document.getElementById('fnPlayerName').focus(),100);
+}
+function confirmFNName(){
+  let n = document.getElementById('fnPlayerName').value.trim();
+  if(!n){ alert('නමක් දාන්නකෝ 😅'); return; }
+  fnName = n; localStorage.setItem('fn_last_name', n);
+  document.getElementById('fnNameBox').style.display='none';
+  document.getElementById('fnGame').style.display='block';
+  document.getElementById('fnOver').style.display='none';
+  document.getElementById('fnTop8').style.display='none';
+  document.getElementById('fnMenu').style.display='flex';
+  document.getElementById('fnName').innerText=fnName;
+  document.getElementById('fnMenuName').innerText=fnName;
+  document.getElementById('fnScore').innerText='0';
+  document.getElementById('fnMissed').innerText='0';
+  document.getElementById('fnMissBar').style.width='0%';
+  setupCanvas();
+}
+function startFN(){
+  document.getElementById('fnMenu').style.display='none';
+  document.getElementById('fnOver').style.display='none';
+  document.getElementById('fnTop8').style.display='none';
+  document.querySelectorAll('.fnFruit').forEach(e=>e.remove());
+  fnScore=0; fnMissed=0; fnCut=0; fnPlaying=true; fnTime=0;
+  document.getElementById('fnScore').innerText='0';
+  document.getElementById('fnMissed').innerText='0';
+  document.getElementById('fnMissBar').style.width='0%';
+  clearInterval(fnSpawn);
+  fnSpawn = setInterval(spawnFruit, 750);
+}
+
+// ===== CANVAS SLASH EFFECT =====
+let fnCtx, fnCanvas;
+function setupCanvas(){
+  fnCanvas = document.getElementById('fnCanvas');
+  fnCtx = fnCanvas.getContext('2d');
+  let area = document.getElementById('fnArea');
+  fnCanvas.width = area.clientWidth; fnCanvas.height = area.clientHeight;
+  drawTrail();
+}
+function drawTrail(){
+  requestAnimationFrame(drawTrail);
+  if(!fnCtx) return;
+  fnCtx.clearRect(0,0,fnCanvas.width,fnCanvas.height);
+  // පැරණි Trail එක මැකෙනවා
+  fnTrail = fnTrail.filter(p => Date.now() - p.t < 180);
+  if(fnTrail.length < 2) return;
+  fnCtx.lineCap='round'; fnCtx.lineJoin='round';
+  for(let i=1;i<fnTrail.length;i++){
+    let a = fnTrail[i-1], b = fnTrail[i];
+    let alpha = 1 - (Date.now()-b.t)/180;
+    fnCtx.strokeStyle = `rgba(255,255,255,${alpha})`;
+    fnCtx.lineWidth = 6; fnCtx.shadowColor='#00ffff'; fnCtx.shadowBlur=15;
+    fnCtx.beginPath(); fnCtx.moveTo(a.x,a.y); fnCtx.lineTo(b.x,b.y); fnCtx.stroke();
+    fnCtx.strokeStyle = `rgba(0,255,255,${alpha*0.7})`;
+    fnCtx.lineWidth = 2; fnCtx.beginPath(); fnCtx.moveTo(a.x,a.y); fnCtx.lineTo(b.x,b.y); fnCtx.stroke();
+  }
+}
+function addTrail(x,y){
+  let area = document.getElementById('fnArea');
+  let r = area.getBoundingClientRect();
+  fnTrail.push({x: x-r.left, y: y-r.top, t: Date.now()});
+  checkSlice(x,y);
+}
+function checkSlice(clientX, clientY){
+  document.querySelectorAll('.fnFruit').forEach(f=>{
+    if(f.dataset.sliced) return;
+    let r = f.getBoundingClientRect();
+    if(clientX>=r.left-10 && clientX<=r.right+10 && clientY>=r.top-10 && clientY<=r.bottom+10){
+      sliceFruit(f, f.dataset.bomb==='1');
+    }
+  });
+}
+// Touch + Mouse - ඇඟිල්ලෙන් අදින එක
+document.addEventListener('touchmove', (e)=>{
+  if(!fnPlaying) return;
+  let t = e.touches[0];
+  addTrail(t.clientX, t.clientY);
+}, {passive:true});
+document.addEventListener('mousemove', (e)=>{
+  if(!fnPlaying || e.buttons!==1) return;
+  addTrail(e.clientX, e.clientY);
+});
+
+function spawnFruit(){
+  if(!fnPlaying) return;
+  let area = document.getElementById('fnArea');
+  let f = document.createElement('div');
+  f.className='fnFruit';
+  let isBomb = Math.random() < 0.15;
+  f.dataset.bomb = isBomb ? '1' : '0';
+  let fruits = [
+    {e:'🍎', n:'APPLE', c:'#ff2e2e'},
+    {e:'🍇', n:'GRAPES', c:'#a100ff'},
+    {e:'🥭', n:'MANGO', c:'#ff9900'},
+    {e:'🌰', n:'RAMBUTAN', c:'#ff0055'}
+  ];
+  let pick = fruits[Math.floor(Math.random()*fruits.length)];
+  f.dataset.color = pick.c;
+  f.innerHTML = isBomb ? '<div style="font-size:52px;filter:drop-shadow(0 0 10px red)">💣</div>' : `<div style="font-size:54px;filter:drop-shadow(0 0 12px ${pick.c})">${pick.e}</div><div style="font-size:9px;font-weight:900;color:#fff;background:rgba(0,0,0,.6);border-radius:8px;padding:1px 6px">${pick.n}</div>`;
+  let left = 8 + Math.random()*78;
+  f.style.cssText = `position:absolute;bottom:-80px;left:${left}%;cursor:pointer;text-align:center;line-height:1;z-index:10`;
+  area.appendChild(f);
+  let bottom = -80;
+  let speed = 4.5 + Math.random()*2.5 + fnTime*0.03;
+  let move = setInterval(()=>{
+    if(!fnPlaying){ clearInterval(move); return; }
+    bottom += speed; // උඩටම විතරයි, පහලට වැටෙන්නේ නෑ
+    f.style.bottom = bottom+'px';
+    if(bottom > area.clientHeight + 80){
+      f.remove(); clearInterval(move);
+      if(!isBomb){
+        fnMissed++;
+        document.getElementById('fnMissed').innerText=fnMissed;
+        document.getElementById('fnMissBar').style.width = (fnMissed/12*100)+'%';
+        if(navigator.vibrate) navigator.vibrate(80);
+        if(fnMissed>=12) fnGameOver('😱 පලතුරු 12ක් Miss වුනා!');
+      }
+    }
+  },16);
+}
+function sliceFruit(f, isBomb){
+  if(!fnPlaying || f.dataset.sliced) return;
+  f.dataset.sliced='1';
+  if(isBomb){
+    f.innerHTML='<div style="font-size:60px">💥</div>';
+    setTimeout(()=> fnGameOver('💣 Game Over 💥'), 250);
+    return;
+  }
+  fnCut++; fnScore += 10;
+  document.getElementById('fnScore').innerText = fnScore;
+  // කැපෙන Effect - දෙකට පැලෙනවා + ජූස් විසි වෙනවා
+  let color = f.dataset.color || '#ff2e88';
+  let r = f.getBoundingClientRect();
+  let area = document.getElementById('fnArea');
+  let ar = area.getBoundingClientRect();
+  // Juice Particles
+  for(let i=0;i<10;i++){
+    let p = document.createElement('div');
+    p.innerText = ['💧','✨','🍒'][Math.floor(Math.random()*3)];
+    p.style.cssText = `position:absolute;left:${r.left-ar.left+25}px;top:${r.top-ar.top+25}px;font-size:18px;z-index:60;pointer-events:none;transition:all .5s`;
+    area.appendChild(p);
+    setTimeout(()=>{ p.style.transform=`translate(${(Math.random()-0.5)*120}px, ${(Math.random()-0.5)*120}px) scale(0)`; p.style.opacity='0'; },10);
+    setTimeout(()=> p.remove(), 550);
+  }
+  // දෙකට කැපුනා වගේ
+  f.innerHTML = `<div style="display:flex;font-size:30px;filter:drop-shadow(0 0 10px ${color})"><span style="transform:rotate(-25deg)">🍎</span><span style="transform:rotate(25deg)">🍎</span></div><div style="font-size:16px;font-weight:900;color:#00ff88;text-shadow:0 0 10px #00ff88">+10 SLASH! ⚡</div>`;
+  setTimeout(()=> f.remove(), 300);
+  if(navigator.vibrate) navigator.vibrate(30);
+  fnTime++;
+}
+function fnGameOver(msg){
+  fnPlaying=false;
+  clearInterval(fnSpawn);
+  document.getElementById('fnOverTitle').innerText = msg;
+  let old = fnBoard.find(p => p.name.toLowerCase() === fnName.toLowerCase());
+  if(old){ if(fnScore > old.score) old.score = fnScore; }
+  else { fnBoard.push({name: fnName, score: fnScore}); }
+  fnBoard = [...fnBoard].sort((a,b)=> b.score - a.score).slice(0,8);
+  localStorage.setItem('fn_leaderboard', JSON.stringify(fnBoard));
+  document.getElementById('fnFinalName').innerText=fnName;
+  document.getElementById('fnFinalScore').innerText=fnScore;
+  document.getElementById('fnFinalCut').innerText=fnCut;
+  document.getElementById('fnFinalMiss').innerText=fnMissed;
+  document.getElementById('fnNewRecord').style.display = fnBoard.some(p=>p.name.toLowerCase()===fnName.toLowerCase() && p.score===fnScore) ? 'block' : 'none';
+  document.getElementById('fnOver').style.display='flex';
+  if(navigator.vibrate) navigator.vibrate(300);
+}
+function closeFN(){
+  fnPlaying=false; clearInterval(fnSpawn);
+  document.getElementById('fnGame').style.display='none';
+  document.getElementById('fnMenu').style.display='none';
+  document.getElementById('fnOver').style.display='none';
+  document.getElementById('fnTop8').style.display='none';
+}
+</script>
+  
+</body>
+</html>
